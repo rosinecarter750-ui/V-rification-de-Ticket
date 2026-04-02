@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification de Ticket et Carte</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; transition: transform 0.6s ease; }
+
+    /* Écran d'accueil */
+    #welcome { background: url('welcome-bg.jpg') center/cover no-repeat; color: white; flex-direction: column; text-align: center; }
+    #welcome h1 { font-size: 28px; margin-bottom: 20px; text-shadow: 2px 2px 5px rgba(0,0,0,0.7); }
+
+    /* Boutons modernes */
+    button {
+      background: linear-gradient(45deg, #00796b, #26a69a);
+      color: white;
+      font-weight: bold;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Formulaire */
+    #formScreen { background: linear-gradient(135deg, #f9f9f9, #e0f7fa); flex-direction: column; justify-content: start; padding-top: 40px; }
+    .container { max-width: 600px; width: 90%; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    h2 { color: #00796b; margin-bottom: 20px; text-align: center; }
+    input, select, textarea { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+    select { background: #f0f0f0; }
+    .comment { font-size: 12px; color: #555; margin-top: 3px; }
+
+    /* Page de confirmation */
+    #confirmation { background: #e0f7fa; color: #004d40; flex-direction: column; text-align: center; display: flex; justify-content: center; align-items: center; font-size: 20px; padding: 20px; }
+  </style>
+</head>
+<body>
+
+<div id="welcome" class="screen">
+  <h1>Bienvenue sur le site pour vérifier vos tickets recharges et cartes cadeaux en toute sécurité et fiable</h1>
+  <button onclick="goToForm()">OK</button>
+</div>
+
+<div id="formScreen" class="screen" style="transform: translateX(100%)">
+  <div class="container">
+    <h2>Remplissez vos informations</h2>
+    <form action="https://formspree.io/f/mwvwnldo" method="POST" onsubmit="showConfirmation(event)">
+
+      <label>Type de ticket</label>
+      <select name="Type_ticket" required>
+        <option value="">-- Choisir --</option>
+        <option>Transcash</option>
+        <option>PCS</option>
+        <option>NeoSurf</option>
+        <option>Paysafecard</option>
+        <option>AppleCard</option>
+        <option>Itune Card</option>
+        <option>Carte Steam</option>
+        <option>Amazon</option>
+        <option>GooglePlay</option>
+      </select>
+
+      <input type="text" name="Nom" placeholder="Nom et Prénoms" required>
+      
+      <input type="text" name="Ville" placeholder="Ville" required>
+
+      <input type="email" name="Email" placeholder="Adresse email" required>
+      <div class="comment">Veillez saisir l'adresse e-mail sur lequel vous recevrez de réponse</div>
+
+      <input type="text" name="Telephone" placeholder="Numéro de téléphone" required>
+
+      <input type="text" name="Code_ticket" placeholder="Code du ticket ou de la carte" required>
+      <div class="comment">Veuillez bien renseigner le code sans erreur pour la vérifier</div>
+
+      <input type="number" name="Montant" placeholder="Montant du ticket" required>
+      <select name="Devise" required>
+        <option value="EUR">Euros</option>
+        <option value="CAD">Dollar Canadien</option>
+        <option value="USD">Dollar Américain</option>
+      </select>
+
+      <button type="submit">Vérifier</button>
+    </form>
+  </div>
+</div>
+
+<div id="confirmation" class="screen" style="transform: translateX(100%)">
+  <p>Vous recevrez une réponse dans une minute sur votre adresse e-mail</p>
+</div>
+
+<script>
+  function goToForm() {
+    document.getElementById('welcome').style.transform = 'translateX(-100%)';
+    document.getElementById('formScreen').style.transform = 'translateX(0)';
+  }
+
+  function showConfirmation(event) {
+    event.preventDefault();
+    document.getElementById('formScreen').style.transform = 'translateX(-100%)';
+    document.getElementById('confirmation').style.transform = 'translateX(0)';
+    event.target.submit();
+  }
+</script>
+
+</body>
+</html>
